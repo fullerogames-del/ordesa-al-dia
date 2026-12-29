@@ -140,10 +140,11 @@ const seen=(x,t='Dato: ')=>`<p class="at${old(x)?' old':''}">${good(x)?t+when(x)
 const exp=a=>!!a.l&&!a.m&&(good(a.h)?Date.now()>Date.parse(a.h):!a.d||gap(a.d,T())>1);
 const road=k=>{const m=man(k),r=D.roads[k]||{s:'unknown'};return m?{...r,s:m.v,m:1}:r};
 const aval=()=>{const m=man('av');return m?{l:m.v,d:m.d,m:1}:D.av};
+const wind=w=>w[3]==null?'sin dato de rachas de viento':`rachas de ${w[3]} km/h`,src=w=>w[6]?` (previsión de ${w[6]})`:'';
 function plan(day,alt){
  const w=D.days[day],a=aval(),p=road('pradera').s,b=road('bujaruelo').s,why=[],sat=day==='2027-01-09';
  const fresh=a.l&&!exp(a)&&a.d&&gap(a.d,day)>=0&&gap(a.d,day)<=1;
- if(w)why.push(`${w[4]}, de ${Math.round(w[0])} a ${Math.round(w[1])} °C, rachas de ${w[3]} km/h`);else why.push('Aún no hay previsión para este día');
+ if(w)why.push(`${w[4]}, de ${Math.round(w[0])} a ${Math.round(w[1])} °C, ${wind(w)}${src(w)}`);else why.push('Aún no hay previsión para este día');
  why.push(exp(a)?`Aludes: el último nivel (${a.l}) ha caducado`:a.l?`Aludes: nivel ${a.l}, del ${fd(a.d,{day:'numeric',month:'long'})}`:'Aludes: falta el nivel actual');
  if(day==='2027-01-08'&&!alt){const bad=a.l>=3||w&&(w[3]>=60||w[2]>=10);why.push('La empresa decide si sale según la nieve y el tiempo');
   return{c:bad?'warn':'ok',s:bad?'Reservada: confirmad que sale':'Reservada',t:'Mirador del Quebrantahuesos en 4x4',x:'Viernes 8, con guía. Os recogen en Broto a las 9:15; falta que la empresa confirme la hora.',why}}
@@ -151,7 +152,7 @@ function plan(day,alt){
  const R=(c,s,t,x)=>({c,s,t,x,why});
  if(a.l>=4||w&&(w[3]>=60||w[2]>=10))return R('cut','No salir de ruta','Broto, Oto y Torla','Día de pueblos y buena mesa. Con estas condiciones no se entra en el cañón ni en Bujaruelo.');
  if(a.l===3)return R('warn','Solo con guía','Paseo elegido por un guía local','No entréis en el cañón por vuestra cuenta. Guías de Torla: 974 48 64 22.');
- const ok=fresh&&w&&p!=='unknown',c=ok?'ok':'unknown',s=ok?'Recomendada':'Provisional: faltan datos';
+ const ok=fresh&&w&&w[3]!=null&&p!=='unknown',c=ok?'ok':'unknown',s=ok?'Recomendada':'Provisional: faltan datos';
  const tur=R(c,s,'Torla – Pradera por Turieto Bajo','Unas 4 h ida y vuelta sin nieve, 300 m de desnivel. Media vuelta a las 12:30.');
  if(p==='cut')return tur;
  if(sat){if(b==='ok'&&w&&w[2]<2&&ok)return R(c,s,'Bujaruelo y valle de Otal','14 km y 400 m de desnivel. Si la pista se complica, volved a Turieto Bajo.');return tur}
@@ -159,7 +160,7 @@ function plan(day,alt){
  return R(c,s,'Bosque de las Hayas y Gradas de Soaso','14 km ida y vuelta, 400 m de desnivel. Media vuelta a las 13:00.')}
 function drive(day){const ks=['a2','a23','n260','broto'],x=ks.map(k=>road(k).s),w=D.days[day],n=gap(T(),day);
  const c=n>1?'unknown':x.includes('cut')?'cut':x.includes('warn')||x.includes('unknown')?'warn':'ok';
- return{c,s:n>1?'Se confirma la víspera':ST[c],t:day==='2027-01-07'?'Viaje Madrid – Broto':'Vuelta Broto – Madrid',x:day==='2027-01-07'?'Llegada prevista a las 15:30.':'Salida a media mañana para viajar con luz.',why:[w?`${w[4]}, mínima de ${Math.round(w[0])} °C en la Pradera`:'Aún no hay previsión para este día','Hoy, tramos cortados en el recorrido: '+(ks.filter(k=>road(k).s==='cut').map(k=>SEG.find(s=>s[0]===k)[1]).join(', ')||'ninguno')]}}
+ return{c,s:n>1?'Se confirma la víspera':ST[c],t:day==='2027-01-07'?'Viaje Madrid – Broto':'Vuelta Broto – Madrid',x:day==='2027-01-07'?'Llegada prevista a las 15:30.':'Salida a media mañana para viajar con luz.',why:[w?`${w[4]}, mínima de ${Math.round(w[0])} °C ${w[6]?src(w).trim():'en la Pradera'}`:'Aún no hay previsión para este día','Hoy, tramos cortados en el recorrido: '+(ks.filter(k=>road(k).s==='cut').map(k=>SEG.find(s=>s[0]===k)[1]).join(', ')||'ninguno')]}}
 // Excursión reservada para el viernes 8
 const book=()=>{const q=plan('2027-01-08',1);return `<div class="rs"><dl><dt>Recogida</dt><dd><b>Broto, 9:15.</b> La reserva pone 9:30 y la empresa recoge en Broto 15 minutos antes</dd><dt>Estad allí</dt><dd>A las 9:00: sus condiciones piden llegar con 15 minutos de margen</dd><dt>Duración</dt><dd>Unas 4 h; entre 3 y 5 h según la nieve</dd><dt>A pie</dt><dd>4,5 km y hasta 150 m de desnivel. Dificultad baja, a veces con raquetas</dd><dt>Llevad</dt><dd>Ropa de abrigo, botas de montaña, agua, protector solar y cámara</dd></dl>
 <h3 style="font-size:23px;margin-top:16px">Antes del viernes</h3><ul><li><b>Confirmad con la empresa la recogida en Broto y la hora.</b> El correo de la reserva no indica el punto y avisa de que la hora puede cambiar.</li><li><b>Firmad los dos el acuerdo de responsabilidad.</b> Es obligatorio para salir.</li><li>Preguntad si las raquetas están incluidas y si ya hay grupo: necesitan 4 personas.</li></ul>
@@ -180,7 +181,7 @@ function draw(){
  $('roads').innerHTML=SEG.map(([k,t,v])=>{const r=road(k);return `<li class="${r.s}"><h3>${t}</h3><p class="mut">${v}</p><b>${ST[r.s]}</b><p>${r.m?'Estado marcado por vosotros hoy.':esc(r.n)}</p>${r.m?'':seen(r.t)}${/^https:\/\//.test(r.u||'')?`<p><a href="${esc(r.u)}">Ver la fuente</a></p>`:''}<select id="s-${k}" data-k="${k}" aria-label="Corregir ${t}"><option value="">Corregir a mano</option>${Object.entries(ST).map(([x,y])=>`<option value="${x}">${y}</option>`).join('')}</select></li>`}).join('');
  const pos=v=>(Math.max(-16,Math.min(16,v))+16)/32*76+10;let out='';const wt=Object.entries(D.days).filter(([d,w])=>d>=T()&&good(w[5])).map(([,w])=>w[5]).sort((x,y)=>Date.parse(y)-Date.parse(x))[0];$('wt').innerHTML=seen(wt,'Previsión consultada ');
  for(let d=dt('2026-12-28');iso(d)<='2027-01-11';d.setDate(d.getDate()+1)){const i=iso(d);if(i<T())continue;const w=D.days[i],tr=i>='2027-01-07'&&i<='2027-01-10';
-  out+=`<div class="d${tr?' trip':''}"><b>${fd(i)}</b>`+(w?`<div class="bar"><u style="left:${pos(0)}%"></u><i style="left:${pos(w[0])}%;width:${Math.max(3,pos(w[1])-pos(w[0]))}%"></i><span style="right:${101-pos(w[0])}%">${Math.round(w[0])}°</span><span style="left:${pos(w[1])+4>pos(w[0])+7?pos(w[1])+1:pos(w[0])+5}%">${Math.round(w[1])}°</span></div><p>${esc(w[4])}${w[2]>=1?`, ${String(w[2]).replace('.',',')} mm`:''}. Rachas de ${w[3]} km/h</p>${good(w[5])&&Date.parse(wt)-Date.parse(w[5])>36e5?`<p class="at old">Dato: ${when(w[5])}</p>`:''}`:'<div class="mut">Aún sin previsión publicada</div>')+'</div>'}
+  out+=`<div class="d${tr?' trip':''}"><b>${fd(i)}</b>`+(w?`<div class="bar"><u style="left:${pos(0)}%"></u><i style="left:${pos(w[0])}%;width:${Math.max(3,pos(w[1])-pos(w[0]))}%"></i><span style="right:${101-pos(w[0])}%">${Math.round(w[0])}°</span><span style="left:${pos(w[1])+4>pos(w[0])+7?pos(w[1])+1:pos(w[0])+5}%">${Math.round(w[1])}°</span></div><p>${esc(w[4])}${w[2]>=1?`, ${String(w[2]).replace('.',',')} mm`:''}${w[3]==null?'. Sin dato de rachas':`. Rachas de ${w[3]} km/h`}</p>${w[6]?`<p class="at">Previsión de ${esc(w[6])}</p>`:''}${good(w[5])&&Date.parse(wt)-Date.parse(w[5])>36e5?`<p class="at old">Dato: ${when(w[5])}</p>`:''}`:'<div class="mut">Aún sin previsión publicada</div>')+'</div>'}
  $('days').innerHTML=out||'<p>El viaje ha terminado.</p>';
  $('routes').innerHTML=['07','08','09','10'].map(x=>{const i='2027-01-'+x,r=x==='07'||x==='10'?drive(i):plan(i);return `<article class="r"><span class="mut">${fd(i,{weekday:'long',day:'numeric',month:'long'})}</span><h3>${r.t}</h3><span class="st ${r.c}">${r.s}</span><p>${r.x}</p><ul>${r.why.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>${x==='08'?book():''}</article>`}).join('')}
 $('lv').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const v=+b.dataset.l;M.av={v:v||null,d:T(),t:Date.now()};save();draw()});
@@ -235,7 +236,7 @@ draw();net();const again=()=>{if(!document.activeElement||document.activeElement
 }</script>
 <script>{
 // Si hay una versión publicada más nueva, la carga al abrir la app
-const V='2026-12-29.3';
+const V='2026-12-29.4';
 const check=async()=>{try{const t=await(await fetch('./?t='+Date.now(),{cache:'no-store'})).text(),n=t.match(/const V='([\w.-]+)'/)?.[1];if(n&&n!==V&&!location.search.includes(n))location.replace('./?v='+n+location.hash)}catch(e){}};
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>document.hidden||check());
