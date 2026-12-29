@@ -19,20 +19,22 @@ button{font:600 17px Barlow,system-ui,sans-serif;min-height:46px;border-radius:1
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:#114540;color:#fff}header .w{padding-block:20px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}header p{margin:0;font-size:15px;grid-column:1/-1}header svg{display:block;width:100%;height:112px}
+header{background:#114540;color:#fff}header .w{padding-block:20px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}header p{margin:0;font-size:15px;grid-column:1/-1}header svg{display:block;width:100%;height:clamp(150px,19vw,260px)}
 #go{background:#fff;color:#114540;border:0}#go:disabled{opacity:.7}#msg{padding:12px 16px;background:var(--soft);font-size:15px}#msg p{max-width:728px;margin:auto}
 </style>
 <header><div class="w"><h1>Ordesa al día</h1><button id="go" type="button">Actualizar</button><p id="stamp">Datos del 28 de diciembre, 23:31</p></div>
-<svg viewBox="0 0 800 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#7dbcbd" d="M0 0h800v112H0z"/><path fill="#fff" d="M230 90Q320 20 360 24Q400 2 440 26Q500 34 570 90z"/><path fill="#b8d6da" d="M400 13Q430 8 440 26Q500 34 570 90H450Q440 40 400 13z"/><path fill="#d97a50" d="M0 14Q100 4 170 22L210 62L280 96H0z"/><path fill="#fff" d="M0 14Q100 4 170 22L176 28Q90 18 0 26zM0 48Q110 42 200 53L210 62Q100 52 0 58z"/><path fill="#98482f" d="M800 10Q700 4 630 24L590 64L520 96H800z"/><path fill="#e6f2f2" d="M800 10Q700 4 630 24L624 30Q720 16 800 22zM800 50Q690 44 598 56L588 66Q700 54 800 60z"/><path fill="#fff" d="M0 92Q400 74 800 90V112H0z"/><path fill="#2f8b93" d="M400 84Q430 92 396 98Q380 104 392 112H470Q440 100 452 96Q440 88 410 84z"/></svg></header>
+<svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#7dbcbd" d="M0 0h800v112H0z"/><path fill="#fff" d="M230 90Q320 20 360 24Q400 2 440 26Q500 34 570 90z"/><path fill="#b8d6da" d="M400 13Q430 8 440 26Q500 34 570 90H450Q440 40 400 13z"/><path fill="#d97a50" d="M0 14Q100 4 170 22L210 62L280 96H0z"/><path fill="#fff" d="M0 14Q100 4 170 22L176 28Q90 18 0 26zM0 48Q110 42 200 53L210 62Q100 52 0 58z"/><path fill="#98482f" d="M800 10Q700 4 630 24L590 64L520 96H800z"/><path fill="#e6f2f2" d="M800 10Q700 4 630 24L624 30Q720 16 800 22zM800 50Q690 44 598 56L588 66Q700 54 800 60z"/><path fill="#fff" d="M0 92Q400 74 800 90V150H0z"/><path fill="#2f8b93" d="M400 84Q430 92 396 98Q380 104 392 112H470Q440 100 452 96Q440 88 410 84z"/><path fill="#6b4a35" d="M0 120Q400 102 800 118V150H0z"/><path fill="none" stroke="#a77d5c" stroke-width="3" stroke-dasharray="26 14" d="M0 141Q400 130 800 140"/>
+<g transform="translate(252 74)"><path fill="#33261d" d="M2 60h128v4H2z"/><path fill="#26363a" d="M20-3h50v3H20zM26-10h34v7H26zM-4 25h8v19h-8z"/><path fill="#f2b632" d="M12 24V7q0-4 4-4h56q4 0 6 3l12 18 32 4q5 1 5 7v12H4V28q0-4 4-4z"/><path fill="#17343a" d="M18 9h24v14H18zM47 9h23l9 14H47z"/><path fill="#9cc7cf" d="M22 9h7l-6 14h-5v-4zM54 9h7l-6 14h-7z"/><path fill="#26363a" d="M4 41h123v6H4zM121 40h10v7h-10z"/><circle cx="122" cy="34" r="3.5" fill="#fff6c9"/><path fill="#b3171f" d="M4 30h4v7H4z"/><g fill="#14201f"><circle cx="30" cy="49" r="13"/><circle cx="101" cy="49" r="13"/></g><g fill="#dfe7e4"><circle cx="30" cy="49" r="6"/><circle cx="101" cy="49" r="6"/></g></g></svg></header>
 <div id="msg" role="status" hidden><p></p></div>
 
 <main class="w">
 <style>
+.now{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding-bottom:16px}.now span{font-size:19px;font-weight:600}.now span::first-letter{text-transform:uppercase}.now time{font:700 46px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .big{background:var(--soft);margin:0 -16px;padding:20px 16px}.big b{font:700 46px/1 "Barlow Condensed",sans-serif;display:block}
 .row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}.row strong{font-weight:700}.row>span:last-child{font-weight:700;text-align:right}.row p{grid-column:1/-1;margin:0;font-size:15px}
 .sec{margin-top:28px}.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.seg button{padding:0}.seg [aria-pressed=true]{background:#114540;color:#fff;border-color:#114540}
 </style>
-<section id="v-hoy"><div class="big"><b id="cd"></b><span id="cdt"></span></div>
+<section id="v-hoy"><div class="now"><span id="fecha"></span><time id="hora"></time></div><div class="big"><b id="cd"></b><span id="cdt"></span></div>
 <div class="sec"><h2>Situación</h2><div id="sum"></div></div>
 <div class="sec"><h2>Peligro de aludes</h2><p id="avt"></p><p class="mut">Abrid el boletín oficial y marcad el nivel del valle de Ordesa. Las rutas se recalculan al momento.</p>
 <div class="seg" id="lv" role="group" aria-label="Nivel de peligro de aludes"></div>
@@ -42,6 +44,12 @@ header{background:#114540;color:#fff}header .w{padding-block:20px 12px;display:g
 <section id="v-carreteras" hidden><h2>De Madrid a la Pradera</h2><p class="mut" id="rage"></p><ol class="rt" id="roads"></ol>
 <h3>En directo, en la fuente</h3><div id="lk"></div>
 <div class="sec"><h3>Neumáticos de invierno</h3><p>En la A-23, entre los km 374,4 y 395,1 (Monrepós), con nivel rojo por nieve son obligatorios y las cadenas están prohibidas. Llevad neumáticos de invierno; no basta con las cadenas.</p></div></section>
+
+<style>#mapa{height:min(56vh,420px);border-radius:10px;margin:12px 0;background:var(--soft);z-index:0;color:#10211f}.mp a{display:grid;padding:12px 16px;border-radius:10px;background:var(--soft);text-decoration:none;margin-top:8px}.mp b{font-size:18px}.mp span{font-size:15px;color:var(--mut)}</style>
+<section id="v-mapas" hidden><h2>Mapas</h2><div id="mapa" role="region" aria-label="Mapa de Broto a la Pradera de Ordesa"></div>
+<h3>Ir en coche</h3><div class="mp" id="mcar"></div>
+<div class="sec"><h3>Senderos y relieve</h3><div class="mp" id="mfoot"></div></div>
+<div class="sec"><h3>Antes de salir</h3><p>En el valle puede no haber cobertura. Descargad en casa el mapa de la zona en Google Maps y la ruta en vuestra aplicación de senderismo. El mapa no indica si una pista o senda está cerrada: miradlo en Carreteras.</p></div></section>
 
 <style>.d{display:grid;grid-template-columns:74px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.d>b{font:700 21px/1.2 "Barlow Condensed",sans-serif}.trip>b{color:var(--rock)}.bar{position:relative;height:26px;font-size:15px;font-weight:700}.bar i{position:absolute;top:8px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2f8b93,#d97a50)}.bar u{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}.bar span{position:absolute;top:1px;white-space:nowrap}.d p{margin:0;font-size:15px;grid-column:2}</style>
 <section id="v-tiempo" hidden><h2>Tiempo en la Pradera de Ordesa</h2><p class="mut">Mínima y máxima de cada día. La línea vertical marca 0 °C. En Torla suele haber unos 4 °C más.</p><div id="days"></div><p><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/torla-ordesa-id22230">Previsión de AEMET para Torla-Ordesa</a></p></section>
@@ -55,8 +63,8 @@ header{background:#114540;color:#fff}header .w{padding-block:20px 12px;display:g
 <style>.rs{border-top:1px solid var(--line);padding:16px 0}.rs p{margin:3px 0;font-size:16px}.rs .st{font-weight:700}.rs .tel{display:inline-flex;align-items:center;min-height:46px;margin-top:8px;padding:0 16px;border-radius:10px;background:#114540;color:#fff;font-weight:700;text-decoration:none}.rs dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0;font-size:16px}.rs dt{font-weight:700}.rs dd{margin:0}</style>
 <section id="v-comer" hidden><h2>Comer y cenar</h2><p>Viernes 8 y sábado 9 de enero, en Broto y cerca. <b>Ningún local ha confirmado que abra esos días:</b> son los horarios que hay publicados. Muchos cierran en enero, así que llamad y reservad antes.</p><p class="mut">Datos consultados el 28 de diciembre.</p><div id="rest"></div></section>
 </main>
-<style>nav{position:fixed;inset:auto 0 0;background:#114540;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}nav a{color:#fff;text-decoration:none;text-align:center;font-weight:600;font-size:clamp(12px,3.6vw,15px);padding:10px 1px 12px;min-height:58px;border-top:4px solid transparent;display:grid;place-items:center}nav [aria-current]{border-color:#ff9b78;background:#0b322e}</style>
-<nav aria-label="Pestañas"><a href="#hoy">Hoy</a><a href="#carreteras">Carreteras</a><a href="#tiempo">Tiempo</a><a href="#rutas">Rutas</a><a href="#comer">Comer</a></nav>
+<style>nav{position:fixed;inset:auto 0 0;background:#114540;display:grid;grid-template-columns:repeat(6,auto);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}nav a{color:#fff;text-decoration:none;text-align:center;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(15px,4.4vw,19px);padding:10px 1px 12px;min-height:58px;border-top:4px solid transparent;display:grid;place-items:center}nav [aria-current]{border-color:#ff9b78;background:#0b322e}</style>
+<nav aria-label="Pestañas"><a href="#hoy">Hoy</a><a href="#carreteras">Carreteras</a><a href="#mapas">Mapas</a><a href="#tiempo">Tiempo</a><a href="#rutas">Rutas</a><a href="#comer">Comer</a></nav>
 <script>
 window.claude={use:async k=>{if(k!=='db')return null;
  const get=async()=>{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw{code:'http '+r.status};const d=await r.json();return{exists:true,data:()=>d}};
@@ -77,6 +85,10 @@ bujaruelo:{s:'unknown',n:'No hay un parte reciente con fecha. Con nieve la pista
 av:{l:null,d:null,n:'El 20 de diciembre, Bujaruelo estaba en nivel 4, igual que Ordesa por encima de 2.300 m. No he encontrado el nivel de hoy.'},
 days:{'2026-12-28':[.5,5.6,0,32,'Nubes'],'2026-12-29':[-.1,6.2,0,23,'Despejado'],'2026-12-30':[-2.7,4.6,0,13,'Nubes'],'2026-12-31':[-5.5,-2.7,.9,32,'Nubes, posible nieve'],'2027-01-01':[-5.4,-1.7,4.7,19,'Nieve'],'2027-01-02':[-8.3,-1,13.9,26,'Nieve'],'2027-01-03':[-8.9,-6.7,.5,39,'Nubes y mucho frío'],'2027-01-04':[-8.4,-3.1,3.7,16,'Nieve']}};
 const LK=[['Mapa y cámaras de la DGT','https://www.dgt.es/es/el-trafico/camaras-de-trafico/index.shtml'],['Incidencias en Huesca, minuto a minuto',H],['Avisos y accesos del parque','https://pnomp.es/es/avisos'],['Cámara en directo de Torla','https://www.ordesa.net/webcam/']];
+const GM=(o,d)=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d),PR='42.6493,-0.0578';
+const links=l=>l.map(([t,x,u])=>`<a href="${u.replace(/&/g,'&amp;')}"><b>${t}</b><span>${x}</span></a>`).join('');
+$('mcar').innerHTML=links([['Madrid – Broto','Abre la ruta en Google Maps',GM('Madrid','Broto, Huesca')],['Broto – Torla','Abre la ruta en Google Maps',GM('Broto, Huesca','Torla-Ordesa, Huesca')],['Torla – Pradera de Ordesa','Comprobad antes que la carretera está abierta',GM('Torla-Ordesa, Huesca',PR)]]);
+$('mfoot').innerHTML=links([['Mapa topográfico del valle','OpenTopoMap, con senderos y curvas de nivel','https://opentopomap.org/#map=14/42.6420/-0.0700'],['Iberpix','Mapa oficial del Instituto Geográfico Nacional. Buscad «Torla»','https://www.ign.es/iberpix/visor/'],['Torla – Pradera por Turieto','Ruta de un usuario en Wikiloc, 15,9 km','https://es.wikiloc.com/rutas-senderismo/torla-pradera-de-ordesa-por-los-caminos-de-turieto-293323331']]);
 $('lk').innerHTML=LK.map(([t,u])=>`<div class="row"><a href="${u}">${t}</a></div>`).join('');
 // Restaurantes: [nombre, dirección, teléfono, estado, viernes, sábado, nota, fuente]. Horarios publicados, sin confirmar para el 8 y 9 de enero
 const TA='https://www.tripadvisor.es/Restaurant_Review-',RE=[['En Broto',[
@@ -155,7 +167,7 @@ function draw(){
  $('routes').innerHTML=['07','08','09','10'].map(x=>{const i='2027-01-'+x,r=x==='07'||x==='10'?drive(i):plan(i);return `<article class="r"><span class="mut">${fd(i,{weekday:'long',day:'numeric',month:'long'})}</span><h3>${r.t}</h3><span class="st ${r.c}">${r.s}</span><p>${r.x}</p><ul>${r.why.map(y=>`<li>${esc(y)}</li>`).join('')}</ul></article>`}).join('')}
 $('lv').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const v=+b.dataset.l;M.av={v:v||null,d:T(),t:Date.now()};save();draw()});
 $('roads').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.value)M[k]={v:e.target.value,d:T(),t:Date.now()};else delete M[k];save();draw()});
-const tab=()=>{const v=['hoy','carreteras','tiempo','rutas','comer'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';v.forEach(x=>$('v-'+x).hidden=x!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+const tab=()=>{const v=['hoy','carreteras','mapas','tiempo','rutas','comer'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';v.forEach(x=>$('v-'+x).hidden=x!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',tab);tab();
 const say=t=>{$('msg').hidden=!t;$('msg').firstElementChild.textContent=t||''};
 const num=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
@@ -190,9 +202,31 @@ Reglas: no inventes ni estimes. Si no hay dato de hoy con fuente, usa "unknown" 
  if(db)try{await db.doc('state/latest').set(D)}catch(e){}
  }catch(e){say({not_granted:'Hace falta que permitáis a la app usar Claude para buscar datos nuevos.',rate_limited:'Habéis llegado al límite de consultas. Probad más tarde.',web_search_unavailable:'La búsqueda web no está disponible en esta sesión.'}[e?.code]||(ac.signal.aborted?'La búsqueda ha tardado demasiado y la he parado.':'No he podido buscar datos nuevos (motivo: '+(e?.code||e?.message||'desconocido')+').')+' Se mantienen los datos anteriores; probad de nuevo en unos minutos.')}
  clearTimeout(tm);idle()};
+const Z={timeZone:'Europe/Madrid'},clock=()=>{const n=new Date();$('hora').textContent=n.toLocaleTimeString('es-ES',{...Z,hour:'2-digit',minute:'2-digit'});$('fecha').textContent=n.toLocaleDateString('es-ES',{...Z,weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+clock();setInterval(clock,1000);
 draw();setInterval(()=>{if(!document.activeElement||document.activeElement.tagName!=='SELECT')draw()},300000);
 (async()=>{const c=window.claude;if(!c?.use)return;
  getSample().catch(()=>{});
  if(!await getDb())return;
  db.doc('state/latest').onSnapshot(s=>{if(s.exists)take(s.data())},()=>{})})();
+}</script>
+<script>{
+// Si hay una versión publicada más nueva, la carga al abrir la app
+const V='2026-12-29.1';
+const check=async()=>{try{const t=await(await fetch('./?t='+Date.now(),{cache:'no-store'})).text(),n=t.match(/const V='([\w.-]+)'/)?.[1];if(n&&n!==V&&!location.search.includes(n))location.replace('./?v='+n+location.hash)}catch(e){}};
+check();document.addEventListener('visibilitychange',()=>document.hidden||check());
+// Mapa interactivo: se carga la primera vez que se abre la pestaña
+let map=null,busy=false;const box=document.getElementById('mapa');
+const add=(t,o)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(t),o);e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
+const show=async()=>{if(location.hash!=='#mapas'||busy)return;if(map){map.invalidateSize();return}busy=true;
+ try{const C='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
+  await add('link',{rel:'stylesheet',href:C+'css'});if(!window.L)await add('script',{src:C+'js'});
+  box.textContent='';map=L.map(box);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  const P=[['Broto',42.604,-.123,'left'],['Torla',42.6272,-.1116,'left'],['Pradera de Ordesa',42.6493,-.0578,'top']];
+  P.forEach(([n,a,b,d])=>L.circleMarker([a,b],{radius:8,color:'#fff',weight:3,fillColor:'#b9421f',fillOpacity:1}).addTo(map).bindTooltip(n,{permanent:true,direction:d}));
+  map.fitBounds(P.map(p=>[p[1],p[2]]),{padding:[45,45]})
+ }catch(e){box.innerHTML='<p style="padding:16px;color:var(--ink)">No se ha podido cargar el mapa. Comprobad la conexión o usad los enlaces de abajo.</p>'}
+ busy=false};
+addEventListener('hashchange',show);show();
 }</script></body></html>
