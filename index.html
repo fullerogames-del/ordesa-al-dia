@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordesa al día</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#114540">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ordesa">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c211f);--ink:light-dark(#10211f,#eef5f2);--soft:light-dark(#dcefe8,#17403b);--line:light-dark(#a9c4bc,#35605a);--rock:light-dark(#b9421f,#ff9b78);--ok:light-dark(#0f6b4f,#6fd6ae);--warn:light-dark(#8a5a00,#f3c25b);--cut:light-dark(#b3171f,#ff8a8a);--mut:light-dark(#47605b,#a9c4bc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:36px}h2{font-size:32px;margin-bottom:10px}h3{font-size:23px}
+p{margin:.45em 0;max-width:66ch}a{color:inherit}.w{max-width:760px;margin:auto;padding:22px 16px}.mut{color:var(--mut);font-size:15px}
+button{font:600 17px Barlow,system-ui,sans-serif;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;cursor:pointer}
+:focus-visible{outline:3px solid var(--rock);outline-offset:2px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.cut{color:var(--cut)}.unknown{color:var(--mut)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#114540;color:#fff}header .w{padding-block:20px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}header p{margin:0;font-size:15px;grid-column:1/-1}header svg{display:block;width:100%;height:112px}
+#go{background:#fff;color:#114540;border:0}#go:disabled{opacity:.7}#msg{padding:12px 16px;background:var(--soft);font-size:15px}#msg p{max-width:728px;margin:auto}
+</style>
+<header><div class="w"><h1>Ordesa al día</h1><button id="go" type="button">Actualizar</button><p id="stamp">Datos del 28 de diciembre, 23:31</p></div>
+<svg viewBox="0 0 800 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#7dbcbd" d="M0 0h800v112H0z"/><path fill="#fff" d="M230 90Q320 20 360 24Q400 2 440 26Q500 34 570 90z"/><path fill="#b8d6da" d="M400 13Q430 8 440 26Q500 34 570 90H450Q440 40 400 13z"/><path fill="#d97a50" d="M0 14Q100 4 170 22L210 62L280 96H0z"/><path fill="#fff" d="M0 14Q100 4 170 22L176 28Q90 18 0 26zM0 48Q110 42 200 53L210 62Q100 52 0 58z"/><path fill="#98482f" d="M800 10Q700 4 630 24L590 64L520 96H800z"/><path fill="#e6f2f2" d="M800 10Q700 4 630 24L624 30Q720 16 800 22zM800 50Q690 44 598 56L588 66Q700 54 800 60z"/><path fill="#fff" d="M0 92Q400 74 800 90V112H0z"/><path fill="#2f8b93" d="M400 84Q430 92 396 98Q380 104 392 112H470Q440 100 452 96Q440 88 410 84z"/></svg></header>
+<div id="msg" role="status" hidden><p></p></div>
+
+<main class="w">
+<style>
+.big{background:var(--soft);margin:0 -16px;padding:20px 16px}.big b{font:700 46px/1 "Barlow Condensed",sans-serif;display:block}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}.row strong{font-weight:700}.row>span:last-child{font-weight:700;text-align:right}.row p{grid-column:1/-1;margin:0;font-size:15px}
+.sec{margin-top:28px}.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.seg button{padding:0}.seg [aria-pressed=true]{background:#114540;color:#fff;border-color:#114540}
+</style>
+<section id="v-hoy"><div class="big"><b id="cd"></b><span id="cdt"></span></div>
+<div class="sec"><h2>Situación</h2><div id="sum"></div></div>
+<div class="sec"><h2>Peligro de aludes</h2><p id="avt"></p><p class="mut">Abrid el boletín oficial y marcad el nivel del valle de Ordesa. Las rutas se recalculan al momento.</p>
+<div class="seg" id="lv" role="group" aria-label="Nivel de peligro de aludes"></div>
+<p><a href="https://aludes.aragon.es/">Boletín de aludes de Aragón</a></p></div></section>
+
+<style>.rt{list-style:none;padding:0;margin:14px 0}.rt li{position:relative;padding:0 0 22px 30px;border-left:5px solid currentColor;margin-left:8px}.rt li::before{content:"";position:absolute;left:-13px;top:2px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:5px solid currentColor}.rt li>*{color:var(--ink)}.rt li>b{color:inherit}.rt h3{margin-bottom:2px}.rt p{margin:2px 0;font-size:15px}.rt select{font:16px Barlow,system-ui,sans-serif;min-height:44px;margin-top:6px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);max-width:100%}</style>
+<section id="v-carreteras" hidden><h2>De Madrid a la Pradera</h2><p class="mut" id="rage"></p><ol class="rt" id="roads"></ol>
+<h3>En directo, en la fuente</h3><div id="lk"></div>
+<div class="sec"><h3>Neumáticos de invierno</h3><p>En la A-23, entre los km 374,4 y 395,1 (Monrepós), con nivel rojo por nieve son obligatorios y las cadenas están prohibidas. Llevad neumáticos de invierno; no basta con las cadenas.</p></div></section>
+
+<style>.d{display:grid;grid-template-columns:74px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.d>b{font:700 21px/1.2 "Barlow Condensed",sans-serif}.trip>b{color:var(--rock)}.bar{position:relative;height:26px;font-size:15px;font-weight:700}.bar i{position:absolute;top:8px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2f8b93,#d97a50)}.bar u{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}.bar span{position:absolute;top:1px;white-space:nowrap}.d p{margin:0;font-size:15px;grid-column:2}</style>
+<section id="v-tiempo" hidden><h2>Tiempo en la Pradera de Ordesa</h2><p class="mut">Mínima y máxima de cada día. La línea vertical marca 0 °C. En Torla suele haber unos 4 °C más.</p><div id="days"></div><p><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/torla-ordesa-id22230">Previsión de AEMET para Torla-Ordesa</a></p></section>
+
+<style>.r{border-top:1px solid var(--line);padding:18px 0}.r .st{font-weight:700}.r h3{font-size:28px;margin:4px 0}.r ul{margin:8px 0;padding-left:20px;font-size:16px}</style>
+<section id="v-rutas" hidden><h2>Qué hacer cada día</h2><button id="gg" type="button">Ver empresas de guías</button><div id="routes"></div>
+<style>.ct{display:flex;flex-wrap:wrap;gap:0 8px}.rs .ct .alt{background:var(--soft);color:var(--ink)}.ms{background:var(--soft);padding:14px 16px;border-radius:10px;margin:12px 0}#guias{scroll-margin-top:16px}</style>
+<div class="sec" id="guias"><h2>Guías con raquetas</h2><p>Para el viernes 8 y el sábado 9 de enero, dos personas sin experiencia. <b>Ninguna empresa ha confirmado plazas:</b> llamad o escribid antes. Los precios «desde» pueden subir al ser dos.</p><p class="mut">Datos consultados el 29 de diciembre. Van de más a menos adecuadas para empezar.</p><div id="guides"></div>
+<h3>Mensaje para pedir plaza</h3><p class="ms" id="mt">Hola, somos 2 adultos sin ninguna experiencia con raquetas de nieve y nos alojamos en Broto. Buscamos guía para el viernes 8 y el sábado 9 de enero de 2027: el primer día, una ruta de iniciación corta y fácil; el segundo, algo un poco más largo si nos vemos bien. ¿Tenéis plazas? ¿Podemos unirnos a un grupo o tendría que ser salida privada, y qué precio total tendría en cada caso? ¿Están incluidos las raquetas, los bastones y el seguro? ¿Qué alternativa ofrecéis si cierran la Pradera, y cómo funciona la cancelación por mal tiempo? Gracias.</p><button id="cp" type="button">Copiar mensaje</button></div>
+<div class="sec"><h3>Cómo decide la app</h3><p class="mut">Aludes 4–5, rachas de 60 km/h o más, o nevada fuerte: sin rutas. Aludes 3: solo con guía. Aludes 1–2: fondo del valle, más corto si nieva. Carretera cortada: a pie desde Torla. Criterio prudente, pensado para un grupo sin experiencia invernal; no sustituye al boletín ni a un guía.</p><p>Emergencias: <a href="tel:112">112</a>. Tráfico: <a href="tel:011">011</a>.</p></div></section>
+<style>.rs{border-top:1px solid var(--line);padding:16px 0}.rs p{margin:3px 0;font-size:16px}.rs .st{font-weight:700}.rs .tel{display:inline-flex;align-items:center;min-height:46px;margin-top:8px;padding:0 16px;border-radius:10px;background:#114540;color:#fff;font-weight:700;text-decoration:none}.rs dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0;font-size:16px}.rs dt{font-weight:700}.rs dd{margin:0}</style>
+<section id="v-comer" hidden><h2>Comer y cenar</h2><p>Viernes 8 y sábado 9 de enero, en Broto y cerca. <b>Ningún local ha confirmado que abra esos días:</b> son los horarios que hay publicados. Muchos cierran en enero, así que llamad y reservad antes.</p><p class="mut">Datos consultados el 28 de diciembre.</p><div id="rest"></div></section>
+</main>
+<style>nav{position:fixed;inset:auto 0 0;background:#114540;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}nav a{color:#fff;text-decoration:none;text-align:center;font-weight:600;font-size:clamp(12px,3.6vw,15px);padding:10px 1px 12px;min-height:58px;border-top:4px solid transparent;display:grid;place-items:center}nav [aria-current]{border-color:#ff9b78;background:#0b322e}</style>
+<nav aria-label="Pestañas"><a href="#hoy">Hoy</a><a href="#carreteras">Carreteras</a><a href="#tiempo">Tiempo</a><a href="#rutas">Rutas</a><a href="#comer">Comer</a></nav>
+<script>
+window.claude={use:async k=>{if(k!=='db')return null;
+ const get=async()=>{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw{code:'http '+r.status};const d=await r.json();return{exists:true,data:()=>d}};
+ return{doc:()=>({get,onSnapshot(f,e){const go=()=>get().then(f).catch(e||(()=>{}));go();setInterval(go,300000);document.addEventListener('visibilitychange',()=>document.hidden||go())}})}}};
+</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SEG=[['a2','Madrid – Zaragoza','A-2'],['a23','Zaragoza – Sabiñánigo','A-23, puerto de Monrepós'],['n260','Sabiñánigo – Fiscal – Broto','N-260'],['broto','Broto – Torla','N-260 y A-135'],['pradera','Torla – Pradera de Ordesa','A-135'],['bujaruelo','Pista de Bujaruelo','Desde el Puente de los Navarros']];
+const ST={ok:'Sin incidencias',warn:'Con precaución',cut:'Cortada',unknown:'Sin confirmar'};
+const H='https://www.incidenciastrafico.es/provincia-huesca/';
+let D={at:'2026-12-28T23:31:00+01:00',roads:{
+a2:{s:'warn',n:'Obra con carril cortado entre los km 185,6 y 186,8 (Monreal de Ariza), hacia Zaragoza.',u:'https://www.incidenciastrafico.es/provincia-zaragoza/'},
+a23:{s:'warn',n:'Obras con desvío entre los km 413,4 y 416, en Sabiñánigo.',u:H},
+n260:{s:'ok',n:'Sin incidencias publicadas. En la N-260A, obras con desvío en Sabiñánigo (km 515 a 516).',u:H},
+broto:{s:'ok',n:'Sin incidencias publicadas.',u:H},
+pradera:{s:'ok',n:'Acceso al valle abierto según el parque. La Senda de los Cazadores y la Faja de Pelay siguen cerradas por nieve.',u:'https://pnomp.es/es/avisos'},
+bujaruelo:{s:'unknown',n:'No hay un parte reciente con fecha. Con nieve la pista deja de ser transitable.',u:'https://www.ordesa.net/estado-acceso-parque-nacional-ordesa/'}},
+av:{l:null,d:null,n:'El 20 de diciembre, Bujaruelo estaba en nivel 4, igual que Ordesa por encima de 2.300 m. No he encontrado el nivel de hoy.'},
+days:{'2026-12-28':[.5,5.6,0,32,'Nubes'],'2026-12-29':[-.1,6.2,0,23,'Despejado'],'2026-12-30':[-2.7,4.6,0,13,'Nubes'],'2026-12-31':[-5.5,-2.7,.9,32,'Nubes, posible nieve'],'2027-01-01':[-5.4,-1.7,4.7,19,'Nieve'],'2027-01-02':[-8.3,-1,13.9,26,'Nieve'],'2027-01-03':[-8.9,-6.7,.5,39,'Nubes y mucho frío'],'2027-01-04':[-8.4,-3.1,3.7,16,'Nieve']}};
+const LK=[['Mapa y cámaras de la DGT','https://www.dgt.es/es/el-trafico/camaras-de-trafico/index.shtml'],['Incidencias en Huesca, minuto a minuto',H],['Avisos y accesos del parque','https://pnomp.es/es/avisos'],['Cámara en directo de Torla','https://www.ordesa.net/webcam/']];
+$('lk').innerHTML=LK.map(([t,u])=>`<div class="row"><a href="${u}">${t}</a></div>`).join('');
+// Restaurantes: [nombre, dirección, teléfono, estado, viernes, sábado, nota, fuente]. Horarios publicados, sin confirmar para el 8 y 9 de enero
+const TA='https://www.tripadvisor.es/Restaurant_Review-',RE=[['En Broto',[
+['La Lola de Ordesa','C. Batán, 1','974 13 00 84','ok','Desde las 11:30, comida y cena','Desde las 11:30, comida y cena','Bar restaurante. Cierra los lunes. Según un cliente, la cocina no para de 13:00 a 23:00: útil al volver de la ruta.','https://encuentre-abierto.es/broto/la-lola-de-ordesa-1899946'],
+['Mesón Sorrosal','Av. Ordesa, 10','974 48 61 88','ok','13:00 a 23:00','13:00 a 23:00','Carnes y menú del día. Suele cerrar los lunes.',TA+'g1078269-d7399593-Reviews-Meson_Sorrosal-Broto_Province_of_Huesca_Aragon.html'],
+['Restaurante Ara','Paseo del Río, 3','676 88 70 01','ok','Comida hasta 16:30 · Cena 19:30 a 23:00','Comida hasta 16:30 · Cena 19:30 a 23:00','Cocina aragonesa y brasa. Cierra lunes y martes. Se recomienda reservar.','https://restauranteara.es/ubicacion'],
+['Casa Joaquín','Av. Ordesa, 10','722 75 55 16','ok','13:00 a 16:00 · 20:00 a 22:30','13:00 a 16:00 · 20:00 a 22:30','Carnes a la brasa y cordero. Las webs no coinciden en sus días de cierre.','https://lamaletainquieta.com/donde-comer-ordesa/'],
+['Pizzería La Tea','Paseo del Río, 1','974 48 64 51','ok','Solo cena, 19:30 a 22:30','13:00 a 15:30 · 19:30 a 22:30','Pizzería.','https://turispain.es/item/pizzeria-la-tea/'],
+['Casa Vallés','Av. Ordesa, 12','974 48 62 01','ok','7:30 a 24:00','7:30 a 24:00','Bocadillos, ensaladas y platos combinados. No suele aceptar reservas.',TA+'g1078269-d6689192-Reviews-Cafeteria_Valles-Broto_Province_of_Huesca_Aragon.html'],
+['La Cantera','Av. Ordesa, 4','974 35 22 34','ok','Desde las 12:00, comida y cena','Desde las 12:00, comida y cena','Bocadillos y hamburguesas. Hay varios teléfonos publicados; si este falla, probad el 974 34 62 45.','https://encuentre-abierto.es/broto/la-cantera-1481266']]],
+['Cerca de Broto',[
+['Casa Frauca','Sarvisé, Av. Ordesa, 2','974 48 63 53','ok','13:30 a 15:30 · 21:00 a 22:30','13:30 a 15:30 · 21:00 a 22:30','Cocina tradicional aragonesa. Reservad: hay pocas mesas y piden puntualidad.','https://mymenuweb.com/es/restaurants/377111/'],
+['Asador La Cocinilla','Torla, C. Fatás','974 48 62 43','ok','13:15 a 15:25 · 20:15 a 22:15','13:15 a 15:25 · 20:15 a 22:15','Carnes a la brasa de leña. Cierra martes y miércoles.',TA+'g1026105-d4554541-Reviews-Asador_La_Cocinilla-Torla_Province_of_Huesca_Aragon.html'],
+['A Borda Samper','Torla, C. Travecinal','619 32 17 57','ok','13:30 a 16:00 · 19:30 a 23:00','13:30 a 16:00 · 19:30 a 23:00','En el casco de Torla.',TA+'g1026105-d5487704-Reviews-A_Borda_Samper-Torla_Province_of_Huesca_Aragon.html'],
+['El Asador de Fiscal','Fiscal, Ctra. de Bergua','974 50 31 33','ok','13:00 a 15:30 · 20:00 a 22:00','13:00 a 15:30 · 20:00 a 22:00','Carnes a la brasa, junto a la N-260. Hay que ir en coche.','https://www.toppingsandsalads.es/parrilla/el-asador-de-fiscal/'],
+['Atalaya','Torla, C. A Ruata, 45','974 25 82 46','warn','12:00 a 24:00','12:00 a 24:00','Una ficha antigua lo daba como cerrado temporalmente. Preguntad antes de subir.','https://restauranteatalayatorla.com/'],
+['Restaurante de la Pradera','Pradera de Ordesa','974 48 62 04','warn','8:00 a 20:30','8:00 a 20:30','Una ficha antigua lo daba como cerrado temporalmente. No contéis con él: llevad comida a la ruta.','https://lamaletainquieta.com/donde-comer-ordesa/'],
+['El Duende','Torla, C. La Iglesia','974 48 60 32','warn','Posible cierre por vacaciones','Posible cierre por vacaciones','La guía Michelin de 2019 indicaba cierre del 7 al 31 de enero. Su web actual no dice nada.','https://guia.michelin.es/2ysxqwh/el-duende-torla'],
+['Refugio de Bujaruelo','San Nicolás de Bujaruelo','974 48 64 12','cut','Cerrado','Cerrado','Cerrado hasta marzo de 2027.','https://lamaletainquieta.com/donde-comer-ordesa/']]]];
+const RS={ok:'Abierto según su horario, sin confirmar',warn:'Dudoso: llamad antes',cut:'Cerrado'};
+$('rest').innerHTML=RE.map(([g,l])=>`<div class="sec"><h2>${g}</h2>${l.map(([n,d,t,s,v,b,x,u])=>`<article class="rs"><h3>${n}</h3><p class="mut">${d}</p><p class="st ${s}">${RS[s]}</p>${s==='cut'?'':`<dl><dt>Viernes 8</dt><dd>${v}</dd><dt>Sábado 9</dt><dd>${b}</dd></dl>`}<p>${x} <a href="${u}">Fuente</a></p><a class="tel" href="tel:+34${t.replace(/ /g,'')}" aria-label="Llamar a ${n}, ${t}">Llamar al ${t}</a></article>`).join('')}</div>`).join('');
+// Guías: [nombre, base, teléfono, WhatsApp, correo, precio por persona, oferta, nota, fuente]
+const GU=[['Guías de Torla-Ordesa','Torla, C. Francia','974 48 64 22','622 10 21 85','info@guiasdetorlaordesa.com','A consultar','Media jornada o día completo, para todos los niveles.','Los más cercanos a Broto. Raquetas y bastones incluidos.','https://guiasdetorlaordesa.com/ruta-raquetas-de-nieve'],
+['Summa Mountain Guides','Rutas en Ordesa','620 34 54 76','620 34 54 76','','Desde 60 €','Iniciación por Turieto (4-6 km, 2-3 h) o Gradas de Soaso (8-10 km, 3 h a 4 h 30 min).','Raquetas, bastones y seguro incluidos. Transporte aparte.','https://summamountainguides.com/actividades/raquetas-de-nieve-en-ordesa-excursiones-guiadas-en-el-valle-de-ordesa/'],
+['Cooperativa de Guías del Pirineo','Escalona, Av. de Pineta, 9','621 09 01 36','621 09 01 36','info@guiasdelpirineo.es','Ordesa, desde 55 €. Pelopín, desde 75 € en grupo de 8','Ordesa, ruta fácil de 3 h. El Pelopín (5 h, 600 m de subida) es exigente para empezar.','Raquetas, bastones y seguro incluidos. Transporte aparte.','https://guiasdelpirineo.es/raquetas/ordesa/'],
+['Nómadas del Pirineo','Labuerda, más lejos de Broto','649 07 03 36','','info@nomadasdelpirineo.com','59 €','Ruta de 2-3 h, de viernes a domingo, de 9:00 a 14:00.','Raquetas, bastones y seguro incluidos. Transporte según disponibilidad.','https://soyecoturista.com/es/actividad/excursion-con-raquetas-de-nieve-por-ordesa/'],
+['Pirineos con Guía','Salida desde Torla','690 32 45 81','690 32 45 81','pirineosconguia@gmail.com','Desde 55 €','Turieto o Pelopín, 4 h, 10 km y 700 m de subida.','Demasiado para un primer día: pedid una ruta más corta. Si canceláis con más de 7 días, devuelven todo; entre 7 y 2 días, la mitad.','https://pirineosconguia.com/excursiones/exploracion-invernal-en-el-valle-de-ordesa-rutas-escenicas-con-raquetas-de-nieve-en-turieto-y-pelupin/']];
+const tl=t=>'34'+t.replace(/ /g,'');
+$('guides').innerHTML=GU.map(([n,b,t,w,m,p,o,x,u])=>`<article class="rs"><h3>${n}</h3><p class="mut">${b}</p><dl><dt>Precio</dt><dd>${p}</dd><dt>Rutas</dt><dd>${o}</dd></dl><p>${x} <a href="${u}">Ver la web</a></p><div class="ct"><a class="tel" href="tel:+${tl(t)}" aria-label="Llamar a ${n}, ${t}">Llamar al ${t}</a>${w?`<a class="tel alt" href="https://wa.me/${tl(w)}" aria-label="WhatsApp de ${n}, ${w}">WhatsApp ${w}</a>`:''}</div>${m?`<p>Correo: <a href="mailto:${m}">${m}</a></p>`:''}</article>`).join('');
+$('gg').onclick=()=>$('guias').scrollIntoView();
+$('cp').onclick=async()=>{let t='Mensaje copiado';try{await navigator.clipboard.writeText($('mt').textContent)}catch(e){getSelection().selectAllChildren($('mt'));t='Texto seleccionado: copiadlo'}$('cp').textContent=t;setTimeout(()=>$('cp').textContent='Copiar mensaje',3000)};
+const K='ordesa-man';let M={};try{M=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
+const gap=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+const fd=(s,o={weekday:'short',day:'numeric'})=>dt(s).toLocaleDateString('es-ES',o);
+const T=()=>iso(new Date());
+// Un ajuste manual manda solo si es posterior a los datos y del mismo día
+const man=k=>{const m=M[k];return m&&m.d===T()&&m.t>Date.parse(D.at)?m:null};
+const road=k=>{const m=man(k),r=D.roads[k]||{s:'unknown'};return m?{...r,s:m.v,m:1}:r};
+const aval=()=>{const m=man('av');return m?{l:m.v,d:m.d,m:1}:D.av};
+function plan(day){
+ const w=D.days[day],a=aval(),p=road('pradera').s,b=road('bujaruelo').s,why=[],sat=day==='2027-01-09';
+ const fresh=a.l&&a.d&&gap(a.d,day)>=0&&gap(a.d,day)<=1;
+ if(w)why.push(`${w[4]}, de ${Math.round(w[0])} a ${Math.round(w[1])} °C, rachas de ${w[3]} km/h`);else why.push('Aún no hay previsión para este día');
+ why.push(a.l?`Aludes: nivel ${a.l}, del ${fd(a.d,{day:'numeric',month:'long'})}`:'Aludes: falta el nivel actual');
+ why.push('Carretera a la Pradera: '+ST[p].toLowerCase());
+ const R=(c,s,t,x)=>({c,s,t,x,why});
+ if(a.l>=4||w&&(w[3]>=60||w[2]>=10))return R('cut','No salir de ruta','Broto, Oto y Torla','Día de pueblos y buena mesa. Con estas condiciones no se entra en el cañón ni en Bujaruelo.');
+ if(a.l===3)return R('warn','Solo con guía','Paseo elegido por un guía local','No entréis en el cañón por vuestra cuenta. Guías de Torla: 974 48 64 22.');
+ const ok=fresh&&w&&p!=='unknown',c=ok?'ok':'unknown',s=ok?'Recomendada':'Provisional: faltan datos';
+ const tur=R(c,s,'Torla – Pradera por Turieto Bajo','Unas 4 h ida y vuelta sin nieve, 300 m de desnivel. Media vuelta a las 12:30.');
+ if(p==='cut')return tur;
+ if(sat){if(b==='ok'&&w&&w[2]<2&&ok)return R(c,s,'Bujaruelo y valle de Otal','14 km y 400 m de desnivel. Si la pista se complica, volved a Turieto Bajo.');return tur}
+ if(w&&w[2]>=2)return R(c,s,'Cascadas del Estrecho','Circular de unos 5,75 km desde la Pradera. Más corta porque se espera nieve.');
+ return R(c,s,'Bosque de las Hayas y Gradas de Soaso','14 km ida y vuelta, 400 m de desnivel. Media vuelta a las 13:00.')}
+function drive(day){const ks=['a2','a23','n260','broto'],x=ks.map(k=>road(k).s),w=D.days[day],n=gap(T(),day);
+ const c=n>1?'unknown':x.includes('cut')?'cut':x.includes('warn')||x.includes('unknown')?'warn':'ok';
+ return{c,s:n>1?'Se confirma la víspera':ST[c],t:day==='2027-01-07'?'Viaje Madrid – Broto':'Vuelta Broto – Madrid',x:day==='2027-01-07'?'Llegada prevista a las 15:30.':'Salida a media mañana para viajar con luz.',why:[w?`${w[4]}, mínima de ${Math.round(w[0])} °C en la Pradera`:'Aún no hay previsión para este día','Hoy, tramos cortados en el recorrido: '+(ks.filter(k=>road(k).s==='cut').map(k=>SEG.find(s=>s[0]===k)[1]).join(', ')||'ninguno')]}}
+function draw(){
+ const at=new Date(D.at),h=(Date.now()-at)/36e5,ago=h<1?'hace menos de 1 hora':h<24?`hace ${Math.floor(h)} h`:`hace ${Math.floor(h/24)} días`;
+ $('stamp').textContent='Datos del '+at.toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' ('+ago+')';
+ $('rage').textContent=h>3?'Estos datos ya tienen unas horas. Tocad Actualizar o abrid la fuente antes de salir.':'Podéis corregir un tramo a mano si la fuente oficial dice otra cosa.';
+ const n=gap(T(),'2027-01-07');$('cd').textContent=n>1?`Faltan ${n} días`:n===1?'Salís mañana':n===0?'Hoy es el viaje':n>=-3?'Ya estáis allí':'Viaje terminado';$('cdt').textContent='Del jueves 7 al domingo 10 de enero, en Broto';
+ const a=aval(),keys=['a2','a23','n260','broto'],o=['cut','unknown','warn','ok'],worst=o.find(s=>keys.some(k=>road(k).s===s)),p=road('pradera'),f=plan('2027-01-08'),g=plan('2027-01-09');
+ const row=(t,c,v,x)=>`<div class="row"><strong>${t}</strong><span class="${c}">${v}</span><p>${x}</p></div>`;
+ $('sum').innerHTML=row('Madrid – Broto',worst,ST[worst],keys.filter(k=>road(k).s!=='ok').map(k=>esc(SEG.find(s=>s[0]===k)[2]+': '+(road(k).m?ST[road(k).s]:road(k).n))).join('<br>')||'Todo el recorrido sin incidencias publicadas.')+row('Torla – Pradera',p.s,ST[p.s],p.m?'Estado marcado por vosotros.':esc(p.n))+row('Ruta del viernes',f.c,f.s,f.t)+row('Ruta del sábado',g.c,g.s,g.t);
+ $('avt').textContent=a.l?`Nivel ${a.l} de 5, del ${fd(a.d,{day:'numeric',month:'long'})}${a.m?', marcado por vosotros':''}.`:D.av.n||'Sin nivel actual confirmado.';
+ $('lv').innerHTML=[1,2,3,4,5,0].map(i=>`<button type="button" data-l="${i}" aria-pressed="${(a.l||0)===i}">${i||'?'}</button>`).join('');
+ $('roads').innerHTML=SEG.map(([k,t,v])=>{const r=road(k);return `<li class="${r.s}"><h3>${t}</h3><p class="mut">${v}</p><b>${ST[r.s]}</b><p>${r.m?'Estado marcado por vosotros hoy.':esc(r.n)}</p>${/^https:\/\//.test(r.u||'')?`<p><a href="${esc(r.u)}">Ver la fuente</a></p>`:''}<select id="s-${k}" data-k="${k}" aria-label="Corregir ${t}"><option value="">Corregir a mano</option>${Object.entries(ST).map(([x,y])=>`<option value="${x}">${y}</option>`).join('')}</select></li>`}).join('');
+ const pos=v=>(Math.max(-16,Math.min(16,v))+16)/32*76+10;let out='';
+ for(let d=dt('2026-12-28');iso(d)<='2027-01-11';d.setDate(d.getDate()+1)){const i=iso(d);if(i<T())continue;const w=D.days[i],tr=i>='2027-01-07'&&i<='2027-01-10';
+  out+=`<div class="d${tr?' trip':''}"><b>${fd(i)}</b>`+(w?`<div class="bar"><u style="left:${pos(0)}%"></u><i style="left:${pos(w[0])}%;width:${Math.max(3,pos(w[1])-pos(w[0]))}%"></i><span style="right:${101-pos(w[0])}%">${Math.round(w[0])}°</span><span style="left:${pos(w[1])+4>pos(w[0])+7?pos(w[1])+1:pos(w[0])+5}%">${Math.round(w[1])}°</span></div><p>${esc(w[4])}${w[2]>=1?`, ${String(w[2]).replace('.',',')} mm`:''}. Rachas de ${w[3]} km/h</p>`:'<div class="mut">Aún sin previsión publicada</div>')+'</div>'}
+ $('days').innerHTML=out||'<p>El viaje ha terminado.</p>';
+ $('routes').innerHTML=['07','08','09','10'].map(x=>{const i='2027-01-'+x,r=x==='07'||x==='10'?drive(i):plan(i);return `<article class="r"><span class="mut">${fd(i,{weekday:'long',day:'numeric',month:'long'})}</span><h3>${r.t}</h3><span class="st ${r.c}">${r.s}</span><p>${r.x}</p><ul>${r.why.map(y=>`<li>${esc(y)}</li>`).join('')}</ul></article>`}).join('')}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const v=+b.dataset.l;M.av={v:v||null,d:T(),t:Date.now()};save();draw()});
+$('roads').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.value)M[k]={v:e.target.value,d:T(),t:Date.now()};else delete M[k];save();draw()});
+const tab=()=>{const v=['hoy','carreteras','tiempo','rutas','comer'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';v.forEach(x=>$('v-'+x).hidden=x!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',tab);tab();
+const say=t=>{$('msg').hidden=!t;$('msg').firstElementChild.textContent=t||''};
+const num=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
+// Acepta solo valores con forma válida; lo que falte conserva o declara "sin confirmar"
+function merge(n,at){const o={at,roads:{},av:{...D.av},days:{...D.days}};let hit=0;
+ for(const[k]of SEG){const r=n?.roads?.[k];if(r&&ST[r.s]&&r.s!=='unknown'&&/^https:\/\//.test(r.u||'')){o.roads[k]={s:r.s,n:String(r.n||'').slice(0,240),u:String(r.u)};hit++}else o.roads[k]={s:'unknown',n:'Sin dato fiable en la última consulta. Abrid la fuente en directo.',u:D.roads[k]?.u||H}}
+ const a=n?.av;if(a&&Number.isInteger(a.l)&&a.l>=1&&a.l<=5&&/^\d{4}-\d\d-\d\d$/.test(a.d||'')&&gap(a.d,T())>=0&&gap(a.d,T())<=1){o.av={l:a.l,d:a.d,n:''};hit++}else o.av={l:null,d:null,n:'La última consulta no ha encontrado el nivel de hoy.'};
+ for(const[d,w]of Object.entries(n?.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(d)&&d>=T()&&d<='2027-01-11'&&Array.isArray(w)&&num(w[0],-40,30)&&num(w[1],-40,35)&&w[0]<=w[1]&&num(w[2],0,200)&&num(w[3],0,200)){o.days[d]=[w[0],w[1],w[2],w[3],String(w[4]||'').slice(0,40)];hit++}
+ return hit?o:null}
+let db=null,sample=null;
+const lim=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'sin respuesta'}),ms))]);
+// Aplica los datos guardados si son más recientes que los de pantalla
+const take=d=>{if(!(d?.roads&&d.days&&d.av&&Date.parse(d.at)>Date.parse(D.at)))return false;D=JSON.parse(JSON.stringify(d));draw();return true};
+const getDb=async()=>db||(db=await window.claude?.use?.('db')||null);
+const getSample=async()=>{if(sample)return sample;const s=await window.claude?.use?.('sample');if(s&&(await s.limits().catch(()=>null))?.webSearch)sample=s;return sample};
+const idle=()=>{$('go').disabled=false;$('go').textContent='Actualizar'};
+$('go').onclick=async()=>{
+ $('go').disabled=true;$('go').textContent='Buscando';say('Cargando los últimos datos guardados.');
+ let got=false,read=false;try{const b=await lim(getDb(),15000);if(b){const s=await lim(b.doc('state/latest').get(),15000);read=true;got=s.exists&&take(s.data())}}catch(e){}
+ try{await lim(getSample(),15000)}catch(e){}
+ if(!sample){say((got?'He cargado los últimos datos guardados. ':read?'Ya tenéis los últimos datos guardados. ':'No he podido leer los datos guardados. ')+'Se renuevan solos por la mañana y por la tarde. Para lo último, consultad las fuentes en directo de la pestaña Carreteras.');idle();return}
+ say('Consultando carreteras, aludes y tiempo. Puede tardar un par de minutos.');
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),240000);
+ try{const now=new Date();
+ const q=`Fecha y hora actual: ${now.toLocaleString('es-ES')} (España). Busca en la web información ACTUAL, de hoy, y responde solo con un objeto JSON.
+Busca: 1) incidencias de tráfico DGT en A-2 Madrid-Zaragoza, A-23 Zaragoza-Huesca-Sabiñánigo (Monrepós), N-260 Sabiñánigo-Fiscal-Broto, A-135 Broto-Torla-Pradera de Ordesa (incidenciastrafico.es provincia Huesca, traficohoy.com, DGT); 2) avisos de acceso del Parque Nacional de Ordesa (pnomp.es/es/avisos) y pista de Bujaruelo; 3) nivel del boletín de peligro de aludes de hoy (aludes.aragon.es, AEMET) para "Valle de Ordesa-Góriz"; 4) previsión diaria en la Pradera de Ordesa (1.300 m) o, si no hay, Torla, desde hoy hasta el 11 de enero de 2027.
+Formato: {"roads":{"a2":{"s":"ok|warn|cut|unknown","n":"frase breve en español con km","u":"https://fuente"},"a23":{},"n260":{},"broto":{},"pradera":{},"bujaruelo":{}},"av":{"l":1-5 o null,"d":"AAAA-MM-DD del boletín"},"days":{"AAAA-MM-DD":[min_C,max_C,precipitacion_mm,racha_kmh,"cielo en pocas palabras"]}}
+Reglas: no inventes ni estimes. Si no hay dato de hoy con fuente, usa "unknown" o null. Omite los días sin previsión publicada. "cut" solo si la vía está cortada; "warn" si hay obras, hielo, nieve o restricciones. Nieve en mm de agua.`;
+ const n=await sample.json(q,{webSearch:true,cache:false,signal:ac.signal}),m=merge(n,now.toISOString());
+ if(!m)throw{code:'vacio'};D=m;draw();const u=SEG.filter(([k])=>D.roads[k].s==='unknown').length;
+ say(u||!D.av.l?'Actualizado, pero hay datos que no he podido confirmar. Aparecen como «Sin confirmar».':'Actualizado. Confirmad en la fuente oficial antes de salir.');
+ if(db)try{await db.doc('state/latest').set(D)}catch(e){}
+ }catch(e){say({not_granted:'Hace falta que permitáis a la app usar Claude para buscar datos nuevos.',rate_limited:'Habéis llegado al límite de consultas. Probad más tarde.',web_search_unavailable:'La búsqueda web no está disponible en esta sesión.'}[e?.code]||(ac.signal.aborted?'La búsqueda ha tardado demasiado y la he parado.':'No he podido buscar datos nuevos (motivo: '+(e?.code||e?.message||'desconocido')+').')+' Se mantienen los datos anteriores; probad de nuevo en unos minutos.')}
+ clearTimeout(tm);idle()};
+draw();setInterval(()=>{if(!document.activeElement||document.activeElement.tagName!=='SELECT')draw()},300000);
+(async()=>{const c=window.claude;if(!c?.use)return;
+ getSample().catch(()=>{});
+ if(!await getDb())return;
+ db.doc('state/latest').onSnapshot(s=>{if(s.exists)take(s.data())},()=>{})})();
+}</script></body></html>
