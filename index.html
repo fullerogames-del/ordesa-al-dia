@@ -25,22 +25,24 @@ header{background:#114540;color:#fff}header .w{padding-block:20px 12px;display:g
 <header><div class="w"><h1>Ordesa al día</h1><button id="go" type="button">Actualizar</button><p id="stamp">Datos del 28 de diciembre, 23:31</p></div>
 <svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#7dbcbd" d="M0 0h800v112H0z"/><path fill="#fff" d="M230 90Q320 20 360 24Q400 2 440 26Q500 34 570 90z"/><path fill="#b8d6da" d="M400 13Q430 8 440 26Q500 34 570 90H450Q440 40 400 13z"/><path fill="#d97a50" d="M0 14Q100 4 170 22L210 62L280 96H0z"/><path fill="#fff" d="M0 14Q100 4 170 22L176 28Q90 18 0 26zM0 48Q110 42 200 53L210 62Q100 52 0 58z"/><path fill="#98482f" d="M800 10Q700 4 630 24L590 64L520 96H800z"/><path fill="#e6f2f2" d="M800 10Q700 4 630 24L624 30Q720 16 800 22zM800 50Q690 44 598 56L588 66Q700 54 800 60z"/><path fill="#fff" d="M0 92Q400 74 800 90V150H0z"/><path fill="#2f8b93" d="M400 84Q430 92 396 98Q380 104 392 112H470Q440 100 452 96Q440 88 410 84z"/><path fill="#6b4a35" d="M0 120Q400 102 800 118V150H0z"/><path fill="none" stroke="#a77d5c" stroke-width="3" stroke-dasharray="26 14" d="M0 141Q400 130 800 140"/>
 <g transform="translate(252 74)"><path fill="#33261d" d="M2 60h128v4H2z"/><path fill="#26363a" d="M20-3h50v3H20zM26-10h34v7H26zM-4 25h8v19h-8z"/><path fill="#f2b632" d="M12 24V7q0-4 4-4h56q4 0 6 3l12 18 32 4q5 1 5 7v12H4V28q0-4 4-4z"/><path fill="#17343a" d="M18 9h24v14H18zM47 9h23l9 14H47z"/><path fill="#9cc7cf" d="M22 9h7l-6 14h-5v-4zM54 9h7l-6 14h-7z"/><path fill="#26363a" d="M4 41h123v6H4zM121 40h10v7h-10z"/><circle cx="122" cy="34" r="3.5" fill="#fff6c9"/><path fill="#b3171f" d="M4 30h4v7H4z"/><g fill="#14201f"><circle cx="30" cy="49" r="13"/><circle cx="101" cy="49" r="13"/></g><g fill="#dfe7e4"><circle cx="30" cy="49" r="6"/><circle cx="101" cy="49" r="6"/></g></g></svg></header>
+<style>#off{background:#8a5a00;color:#fff;padding:12px 16px;font-size:16px;font-weight:600}#off p{max-width:728px;margin:auto}.at{font-size:15px;color:var(--mut)}.at.old{color:var(--warn);font-weight:600}</style>
+<div id="off" role="status" hidden><p></p></div>
 <div id="msg" role="status" hidden><p></p></div>
 
 <main class="w">
 <style>
 .now{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding-bottom:16px}.now span{font-size:19px;font-weight:600}.now span::first-letter{text-transform:uppercase}.now time{font:700 46px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .big{background:var(--soft);margin:0 -16px;padding:20px 16px}.big b{font:700 46px/1 "Barlow Condensed",sans-serif;display:block}
-.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}.row strong{font-weight:700}.row>span:last-child{font-weight:700;text-align:right}.row p{grid-column:1/-1;margin:0;font-size:15px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}.row strong{font-weight:700}.row>span{font-weight:700;text-align:right}.row p{grid-column:1/-1;margin:0;font-size:15px}
 .sec{margin-top:28px}.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.seg button{padding:0}.seg [aria-pressed=true]{background:#114540;color:#fff;border-color:#114540}
 </style>
 <section id="v-hoy"><div class="now"><span id="fecha"></span><time id="hora"></time></div><div class="big"><b id="cd"></b><span id="cdt"></span></div>
 <div class="sec"><h2>Situación</h2><div id="sum"></div></div>
-<div class="sec"><h2>Peligro de aludes</h2><p id="avt"></p><p class="mut">Abrid el boletín oficial y marcad el nivel del valle de Ordesa. Las rutas se recalculan al momento.</p>
+<div class="sec"><h2>Peligro de aludes</h2><p id="avt"></p><div id="avh"></div><p class="mut">Abrid el boletín oficial y marcad el nivel del valle de Ordesa. Las rutas se recalculan al momento.</p>
 <div class="seg" id="lv" role="group" aria-label="Nivel de peligro de aludes"></div>
 <p><a href="https://aludes.aragon.es/">Boletín de aludes de Aragón</a></p></div></section>
 
-<style>.rt{list-style:none;padding:0;margin:14px 0}.rt li{position:relative;padding:0 0 22px 30px;border-left:5px solid currentColor;margin-left:8px}.rt li::before{content:"";position:absolute;left:-13px;top:2px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:5px solid currentColor}.rt li>*{color:var(--ink)}.rt li>b{color:inherit}.rt h3{margin-bottom:2px}.rt p{margin:2px 0;font-size:15px}.rt select{font:16px Barlow,system-ui,sans-serif;min-height:44px;margin-top:6px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);max-width:100%}</style>
+<style>.rt{list-style:none;padding:0;margin:14px 0}.rt li{position:relative;padding:0 0 22px 30px;border-left:5px solid currentColor;margin-left:8px}.rt li::before{content:"";position:absolute;left:-13px;top:2px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:5px solid currentColor}.rt li>*{color:var(--ink)}.rt li>.at{color:var(--mut)}.rt li>.at.old{color:var(--warn)}.rt li>b{color:inherit}.rt h3{margin-bottom:2px}.rt p{margin:2px 0;font-size:15px}.rt select{font:16px Barlow,system-ui,sans-serif;min-height:44px;margin-top:6px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);max-width:100%}</style>
 <section id="v-carreteras" hidden><h2>De Madrid a la Pradera</h2><p class="mut" id="rage"></p><ol class="rt" id="roads"></ol>
 <h3>En directo, en la fuente</h3><div id="lk"></div>
 <div class="sec"><h3>Neumáticos de invierno</h3><p>En la A-23, entre los km 374,4 y 395,1 (Monrepós), con nivel rojo por nieve son obligatorios y las cadenas están prohibidas. Llevad neumáticos de invierno; no basta con las cadenas.</p></div></section>
@@ -49,10 +51,10 @@ header{background:#114540;color:#fff}header .w{padding-block:20px 12px;display:g
 <section id="v-mapas" hidden><h2>Mapas</h2><div id="mapa" role="region" aria-label="Mapa de Broto a la Pradera de Ordesa"></div>
 <h3>Ir en coche</h3><div class="mp" id="mcar"></div>
 <div class="sec"><h3>Senderos y relieve</h3><div class="mp" id="mfoot"></div></div>
-<div class="sec"><h3>Antes de salir</h3><p>En el valle puede no haber cobertura. Descargad en casa el mapa de la zona en Google Maps y la ruta en vuestra aplicación de senderismo. El mapa no indica si una pista o senda está cerrada: miradlo en Carreteras.</p></div></section>
+<div class="sec"><h3>Antes de salir</h3><p>En el valle puede no haber cobertura. Sin conexión, este mapa solo muestra las zonas que hayáis abierto antes. Descargad en casa el mapa de la zona en Google Maps y la ruta en vuestra aplicación de senderismo. El mapa no indica si una pista o senda está cerrada: miradlo en Carreteras.</p></div></section>
 
 <style>.d{display:grid;grid-template-columns:74px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.d>b{font:700 21px/1.2 "Barlow Condensed",sans-serif}.trip>b{color:var(--rock)}.bar{position:relative;height:26px;font-size:15px;font-weight:700}.bar i{position:absolute;top:8px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2f8b93,#d97a50)}.bar u{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}.bar span{position:absolute;top:1px;white-space:nowrap}.d p{margin:0;font-size:15px;grid-column:2}</style>
-<section id="v-tiempo" hidden><h2>Tiempo en la Pradera de Ordesa</h2><p class="mut">Mínima y máxima de cada día. La línea vertical marca 0 °C. En Torla suele haber unos 4 °C más.</p><div id="days"></div><p><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/torla-ordesa-id22230">Previsión de AEMET para Torla-Ordesa</a></p></section>
+<section id="v-tiempo" hidden><h2>Tiempo en la Pradera de Ordesa</h2><p class="mut">Mínima y máxima de cada día. La línea vertical marca 0 °C. En Torla suele haber unos 4 °C más.</p><div id="wt"></div><div id="days"></div><p><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/torla-ordesa-id22230">Previsión de AEMET para Torla-Ordesa</a></p></section>
 
 <style>.r{border-top:1px solid var(--line);padding:18px 0}.r .st{font-weight:700}.r h3{font-size:28px;margin:4px 0}.r ul{margin:8px 0;padding-left:20px;font-size:16px}</style>
 <section id="v-rutas" hidden><h2>Qué hacer cada día</h2><button id="gg" type="button">Ver empresas de guías</button><div id="routes"></div>
@@ -67,7 +69,7 @@ header{background:#114540;color:#fff}header .w{padding-block:20px 12px;display:g
 <nav aria-label="Pestañas"><a href="#hoy">Hoy</a><a href="#carreteras">Carreteras</a><a href="#mapas">Mapas</a><a href="#tiempo">Tiempo</a><a href="#rutas">Rutas</a><a href="#comer">Comer</a></nav>
 <script>
 window.claude={use:async k=>{if(k!=='db')return null;
- const get=async()=>{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw{code:'http '+r.status};const d=await r.json();return{exists:true,data:()=>d}};
+ const get=async()=>{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw{code:'http '+r.status};const d=await r.json();return{exists:true,data:()=>d}};
  return{doc:()=>({get,onSnapshot(f,e){const go=()=>get().then(f).catch(e||(()=>{}));go();setInterval(go,300000);document.addEventListener('visibilitychange',()=>document.hidden||go())}})}}};
 </script>
 <script>{
@@ -129,13 +131,20 @@ const fd=(s,o={weekday:'short',day:'numeric'})=>dt(s).toLocaleDateString('es-ES'
 const T=()=>iso(new Date());
 // Un ajuste manual manda solo si es posterior a los datos y del mismo día
 const man=k=>{const m=M[k];return m&&m.d===T()&&m.t>Date.parse(D.at)?m:null};
+const day=x=>new Date(x).toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'}),good=x=>typeof x==='string'&&!isNaN(Date.parse(x));
+// "hoy a las 13:44", "ayer a las 22:19", "el 27 de diciembre a las 9:00"
+const when=x=>{const g=gap(day(Date.now()),day(x)),h=new Date(x).toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'});return(g===0?'hoy':g===-1?'ayer':g===1?'mañana':'el '+fd(day(x),{day:'numeric',month:'long'}))+' a las '+h};
+const old=x=>!good(x)||Date.now()-Date.parse(x)>432e5;
+const seen=(x,t='Dato: ')=>`<p class="at${old(x)?' old':''}">${good(x)?t+when(x)+(old(x)?'. Tiene más de 12 horas':''):'Sin hora publicada'}</p>`;
+// Un nivel de aludes caduca a su hora; si no la publican, al acabar el día siguiente al boletín
+const exp=a=>!!a.l&&!a.m&&(good(a.h)?Date.now()>Date.parse(a.h):!a.d||gap(a.d,T())>1);
 const road=k=>{const m=man(k),r=D.roads[k]||{s:'unknown'};return m?{...r,s:m.v,m:1}:r};
 const aval=()=>{const m=man('av');return m?{l:m.v,d:m.d,m:1}:D.av};
 function plan(day){
  const w=D.days[day],a=aval(),p=road('pradera').s,b=road('bujaruelo').s,why=[],sat=day==='2027-01-09';
- const fresh=a.l&&a.d&&gap(a.d,day)>=0&&gap(a.d,day)<=1;
+ const fresh=a.l&&!exp(a)&&a.d&&gap(a.d,day)>=0&&gap(a.d,day)<=1;
  if(w)why.push(`${w[4]}, de ${Math.round(w[0])} a ${Math.round(w[1])} °C, rachas de ${w[3]} km/h`);else why.push('Aún no hay previsión para este día');
- why.push(a.l?`Aludes: nivel ${a.l}, del ${fd(a.d,{day:'numeric',month:'long'})}`:'Aludes: falta el nivel actual');
+ why.push(exp(a)?`Aludes: el último nivel (${a.l}) ha caducado`:a.l?`Aludes: nivel ${a.l}, del ${fd(a.d,{day:'numeric',month:'long'})}`:'Aludes: falta el nivel actual');
  why.push('Carretera a la Pradera: '+ST[p].toLowerCase());
  const R=(c,s,t,x)=>({c,s,t,x,why});
  if(a.l>=4||w&&(w[3]>=60||w[2]>=10))return R('cut','No salir de ruta','Broto, Oto y Torla','Día de pueblos y buena mesa. Con estas condiciones no se entra en el cañón ni en Bujaruelo.');
@@ -151,18 +160,19 @@ function drive(day){const ks=['a2','a23','n260','broto'],x=ks.map(k=>road(k).s),
  return{c,s:n>1?'Se confirma la víspera':ST[c],t:day==='2027-01-07'?'Viaje Madrid – Broto':'Vuelta Broto – Madrid',x:day==='2027-01-07'?'Llegada prevista a las 15:30.':'Salida a media mañana para viajar con luz.',why:[w?`${w[4]}, mínima de ${Math.round(w[0])} °C en la Pradera`:'Aún no hay previsión para este día','Hoy, tramos cortados en el recorrido: '+(ks.filter(k=>road(k).s==='cut').map(k=>SEG.find(s=>s[0]===k)[1]).join(', ')||'ninguno')]}}
 function draw(){
  const at=new Date(D.at),h=(Date.now()-at)/36e5,ago=h<1?'hace menos de 1 hora':h<24?`hace ${Math.floor(h)} h`:`hace ${Math.floor(h/24)} días`;
- $('stamp').textContent='Datos del '+at.toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' ('+ago+')';
+ $('stamp').textContent='Última consulta: '+when(D.at)+' ('+ago+')';
  $('rage').textContent=h>3?'Estos datos ya tienen unas horas. Tocad Actualizar o abrid la fuente antes de salir.':'Podéis corregir un tramo a mano si la fuente oficial dice otra cosa.';
  const n=gap(T(),'2027-01-07');$('cd').textContent=n>1?`Faltan ${n} días`:n===1?'Salís mañana':n===0?'Hoy es el viaje':n>=-3?'Ya estáis allí':'Viaje terminado';$('cdt').textContent='Del jueves 7 al domingo 10 de enero, en Broto';
  const a=aval(),keys=['a2','a23','n260','broto'],o=['cut','unknown','warn','ok'],worst=o.find(s=>keys.some(k=>road(k).s===s)),p=road('pradera'),f=plan('2027-01-08'),g=plan('2027-01-09');
- const row=(t,c,v,x)=>`<div class="row"><strong>${t}</strong><span class="${c}">${v}</span><p>${x}</p></div>`;
- $('sum').innerHTML=row('Madrid – Broto',worst,ST[worst],keys.filter(k=>road(k).s!=='ok').map(k=>esc(SEG.find(s=>s[0]===k)[2]+': '+(road(k).m?ST[road(k).s]:road(k).n))).join('<br>')||'Todo el recorrido sin incidencias publicadas.')+row('Torla – Pradera',p.s,ST[p.s],p.m?'Estado marcado por vosotros.':esc(p.n))+row('Ruta del viernes',f.c,f.s,f.t)+row('Ruta del sábado',g.c,g.s,g.t);
- $('avt').textContent=a.l?`Nivel ${a.l} de 5, del ${fd(a.d,{day:'numeric',month:'long'})}${a.m?', marcado por vosotros':''}.`:D.av.n||'Sin nivel actual confirmado.';
- $('lv').innerHTML=[1,2,3,4,5,0].map(i=>`<button type="button" data-l="${i}" aria-pressed="${(a.l||0)===i}">${i||'?'}</button>`).join('');
- $('roads').innerHTML=SEG.map(([k,t,v])=>{const r=road(k);return `<li class="${r.s}"><h3>${t}</h3><p class="mut">${v}</p><b>${ST[r.s]}</b><p>${r.m?'Estado marcado por vosotros hoy.':esc(r.n)}</p>${/^https:\/\//.test(r.u||'')?`<p><a href="${esc(r.u)}">Ver la fuente</a></p>`:''}<select id="s-${k}" data-k="${k}" aria-label="Corregir ${t}"><option value="">Corregir a mano</option>${Object.entries(ST).map(([x,y])=>`<option value="${x}">${y}</option>`).join('')}</select></li>`}).join('');
- const pos=v=>(Math.max(-16,Math.min(16,v))+16)/32*76+10;let out='';
+ const row=(t,c,v,x,z='')=>`<div class="row"><strong>${t}</strong><span class="${c}">${v}</span><p>${x}</p>${z}</div>`,ts=keys.filter(k=>!road(k).m).map(k=>D.roads[k]?.t),first=ts.every(good)?ts.sort((x,y)=>Date.parse(x)-Date.parse(y))[0]:null;
+ $('sum').innerHTML=row('Madrid – Broto',worst,ST[worst],keys.filter(k=>road(k).s!=='ok').map(k=>esc(SEG.find(s=>s[0]===k)[2]+': '+(road(k).m?ST[road(k).s]:road(k).n))).join('<br>')||'Todo el recorrido sin incidencias publicadas.',ts.length?seen(first,'Dato más antiguo: '):'')+row('Torla – Pradera',p.s,ST[p.s],p.m?'Estado marcado por vosotros.':esc(p.n),p.m?'':seen(p.t))+row('Ruta del viernes',f.c,f.s,f.t)+row('Ruta del sábado',g.c,g.s,g.t);
+ const cad=exp(a);$('avt').innerHTML=cad?`<b class="cut">Nivel caducado.</b> El último era ${a.l} de 5${good(a.h)?' y valía hasta '+when(a.h):''}. Abrid el boletín nuevo antes de salir.`:a.l?`<b>Nivel ${a.l} de 5.</b> ${a.m?'Marcado por vosotros. Vale hasta medianoche.':good(a.h)?'Vale hasta '+when(a.h)+'.':`Boletín del ${fd(a.d,{day:'numeric',month:'long'})}, sin hora de caducidad publicada.`}${!a.m&&a.n?'<br>'+esc(a.n):''}`:esc(D.av.n||'Sin nivel actual confirmado.');
+ $('avh').innerHTML=a.m?'':good(a.t)?seen(a.t,'Consultado '):'';
+ $('lv').innerHTML=[1,2,3,4,5,0].map(i=>`<button type="button" data-l="${i}" aria-pressed="${(cad?0:a.l||0)===i}">${i||'?'}</button>`).join('');
+ $('roads').innerHTML=SEG.map(([k,t,v])=>{const r=road(k);return `<li class="${r.s}"><h3>${t}</h3><p class="mut">${v}</p><b>${ST[r.s]}</b><p>${r.m?'Estado marcado por vosotros hoy.':esc(r.n)}</p>${r.m?'':seen(r.t)}${/^https:\/\//.test(r.u||'')?`<p><a href="${esc(r.u)}">Ver la fuente</a></p>`:''}<select id="s-${k}" data-k="${k}" aria-label="Corregir ${t}"><option value="">Corregir a mano</option>${Object.entries(ST).map(([x,y])=>`<option value="${x}">${y}</option>`).join('')}</select></li>`}).join('');
+ const pos=v=>(Math.max(-16,Math.min(16,v))+16)/32*76+10;let out='';const wt=Object.entries(D.days).filter(([d,w])=>d>=T()&&good(w[5])).map(([,w])=>w[5]).sort((x,y)=>Date.parse(y)-Date.parse(x))[0];$('wt').innerHTML=seen(wt,'Previsión consultada ');
  for(let d=dt('2026-12-28');iso(d)<='2027-01-11';d.setDate(d.getDate()+1)){const i=iso(d);if(i<T())continue;const w=D.days[i],tr=i>='2027-01-07'&&i<='2027-01-10';
-  out+=`<div class="d${tr?' trip':''}"><b>${fd(i)}</b>`+(w?`<div class="bar"><u style="left:${pos(0)}%"></u><i style="left:${pos(w[0])}%;width:${Math.max(3,pos(w[1])-pos(w[0]))}%"></i><span style="right:${101-pos(w[0])}%">${Math.round(w[0])}°</span><span style="left:${pos(w[1])+4>pos(w[0])+7?pos(w[1])+1:pos(w[0])+5}%">${Math.round(w[1])}°</span></div><p>${esc(w[4])}${w[2]>=1?`, ${String(w[2]).replace('.',',')} mm`:''}. Rachas de ${w[3]} km/h</p>`:'<div class="mut">Aún sin previsión publicada</div>')+'</div>'}
+  out+=`<div class="d${tr?' trip':''}"><b>${fd(i)}</b>`+(w?`<div class="bar"><u style="left:${pos(0)}%"></u><i style="left:${pos(w[0])}%;width:${Math.max(3,pos(w[1])-pos(w[0]))}%"></i><span style="right:${101-pos(w[0])}%">${Math.round(w[0])}°</span><span style="left:${pos(w[1])+4>pos(w[0])+7?pos(w[1])+1:pos(w[0])+5}%">${Math.round(w[1])}°</span></div><p>${esc(w[4])}${w[2]>=1?`, ${String(w[2]).replace('.',',')} mm`:''}. Rachas de ${w[3]} km/h</p>${good(w[5])&&Date.parse(wt)-Date.parse(w[5])>36e5?`<p class="at old">Dato: ${when(w[5])}</p>`:''}`:'<div class="mut">Aún sin previsión publicada</div>')+'</div>'}
  $('days').innerHTML=out||'<p>El viaje ha terminado.</p>';
  $('routes').innerHTML=['07','08','09','10'].map(x=>{const i='2027-01-'+x,r=x==='07'||x==='10'?drive(i):plan(i);return `<article class="r"><span class="mut">${fd(i,{weekday:'long',day:'numeric',month:'long'})}</span><h3>${r.t}</h3><span class="st ${r.c}">${r.s}</span><p>${r.x}</p><ul>${r.why.map(y=>`<li>${esc(y)}</li>`).join('')}</ul></article>`}).join('')}
 $('lv').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const v=+b.dataset.l;M.av={v:v||null,d:T(),t:Date.now()};save();draw()});
@@ -173,14 +183,18 @@ const say=t=>{$('msg').hidden=!t;$('msg').firstElementChild.textContent=t||''};
 const num=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
 // Acepta solo valores con forma válida; lo que falte conserva o declara "sin confirmar"
 function merge(n,at){const o={at,roads:{},av:{...D.av},days:{...D.days}};let hit=0;
- for(const[k]of SEG){const r=n?.roads?.[k];if(r&&ST[r.s]&&r.s!=='unknown'&&/^https:\/\//.test(r.u||'')){o.roads[k]={s:r.s,n:String(r.n||'').slice(0,240),u:String(r.u)};hit++}else o.roads[k]={s:'unknown',n:'Sin dato fiable en la última consulta. Abrid la fuente en directo.',u:D.roads[k]?.u||H}}
- const a=n?.av;if(a&&Number.isInteger(a.l)&&a.l>=1&&a.l<=5&&/^\d{4}-\d\d-\d\d$/.test(a.d||'')&&gap(a.d,T())>=0&&gap(a.d,T())<=1){o.av={l:a.l,d:a.d,n:''};hit++}else o.av={l:null,d:null,n:'La última consulta no ha encontrado el nivel de hoy.'};
- for(const[d,w]of Object.entries(n?.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(d)&&d>=T()&&d<='2027-01-11'&&Array.isArray(w)&&num(w[0],-40,30)&&num(w[1],-40,35)&&w[0]<=w[1]&&num(w[2],0,200)&&num(w[3],0,200)){o.days[d]=[w[0],w[1],w[2],w[3],String(w[4]||'').slice(0,40)];hit++}
+ for(const[k]of SEG){const r=n?.roads?.[k];if(r&&ST[r.s]&&r.s!=='unknown'&&/^https:\/\//.test(r.u||'')){o.roads[k]={s:r.s,n:String(r.n||'').slice(0,240),u:String(r.u),t:good(r.t)&&Date.parse(r.t)<=Date.now()+3e5?r.t:null};hit++}else o.roads[k]={s:'unknown',n:'Sin dato fiable en la última consulta. Abrid la fuente en directo.',u:D.roads[k]?.u||H}}
+ const a=n?.av;if(a&&Number.isInteger(a.l)&&a.l>=1&&a.l<=5&&/^\d{4}-\d\d-\d\d$/.test(a.d||'')&&gap(a.d,T())>=0&&gap(a.d,T())<=1){o.av={l:a.l,d:a.d,h:good(a.h)?a.h:null,t:at,n:''};hit++}else o.av={l:null,d:null,n:'La última consulta no ha encontrado el nivel de hoy.'};
+ for(const[d,w]of Object.entries(n?.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(d)&&d>=T()&&d<='2027-01-11'&&Array.isArray(w)&&num(w[0],-40,30)&&num(w[1],-40,35)&&w[0]<=w[1]&&num(w[2],0,200)&&num(w[3],0,200)){o.days[d]=[w[0],w[1],w[2],w[3],String(w[4]||'').slice(0,40),at];hit++}
  return hit?o:null}
 let db=null,sample=null;
 const lim=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'sin respuesta'}),ms))]);
+// Guarda los últimos datos en el móvil para verlos sin cobertura
+const DK='ordesa-datos',keep=()=>{try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}};
+let fail=false;const net=()=>{const o=fail||navigator.onLine===false;$('off').hidden=!o;if(o)$('off').firstElementChild.textContent='Sin conexión. Últimos datos guardados: '+when(D.at)+'. Pueden haber cambiado.'};
+addEventListener('offline',net);addEventListener('online',()=>{fail=false;net()});
 // Aplica los datos guardados si son más recientes que los de pantalla
-const take=d=>{if(!(d?.roads&&d.days&&d.av&&Date.parse(d.at)>Date.parse(D.at)))return false;D=JSON.parse(JSON.stringify(d));draw();return true};
+const take=d=>{if(!(d?.roads&&d.days&&d.av&&Date.parse(d.at)>Date.parse(D.at)))return false;D=JSON.parse(JSON.stringify(d));keep();draw();return true};
 const getDb=async()=>db||(db=await window.claude?.use?.('db')||null);
 const getSample=async()=>{if(sample)return sample;const s=await window.claude?.use?.('sample');if(s&&(await s.limits().catch(()=>null))?.webSearch)sample=s;return sample};
 const idle=()=>{$('go').disabled=false;$('go').textContent='Actualizar'};
@@ -188,32 +202,34 @@ $('go').onclick=async()=>{
  $('go').disabled=true;$('go').textContent='Buscando';say('Cargando los últimos datos guardados.');
  let got=false,read=false;try{const b=await lim(getDb(),15000);if(b){const s=await lim(b.doc('state/latest').get(),15000);read=true;got=s.exists&&take(s.data())}}catch(e){}
  try{await lim(getSample(),15000)}catch(e){}
- if(!sample){say((got?'He cargado los últimos datos guardados. ':read?'Ya tenéis los últimos datos guardados. ':'No he podido leer los datos guardados. ')+'Se renuevan solos por la mañana y por la tarde. Para lo último, consultad las fuentes en directo de la pestaña Carreteras.');idle();return}
+ if(!sample){say((got?'He cargado los últimos datos guardados. ':read?'Ya tenéis los últimos datos guardados. ':'No hay conexión con los datos: veis los últimos guardados en este móvil. ')+'Se renuevan solos por la mañana y por la tarde. Para lo último, consultad las fuentes en directo de la pestaña Carreteras.');idle();return}
  say('Consultando carreteras, aludes y tiempo. Puede tardar un par de minutos.');
  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),240000);
  try{const now=new Date();
  const q=`Fecha y hora actual: ${now.toLocaleString('es-ES')} (España). Busca en la web información ACTUAL, de hoy, y responde solo con un objeto JSON.
 Busca: 1) incidencias de tráfico DGT en A-2 Madrid-Zaragoza, A-23 Zaragoza-Huesca-Sabiñánigo (Monrepós), N-260 Sabiñánigo-Fiscal-Broto, A-135 Broto-Torla-Pradera de Ordesa (incidenciastrafico.es provincia Huesca, traficohoy.com, DGT); 2) avisos de acceso del Parque Nacional de Ordesa (pnomp.es/es/avisos) y pista de Bujaruelo; 3) nivel del boletín de peligro de aludes de hoy (aludes.aragon.es, AEMET) para "Valle de Ordesa-Góriz"; 4) previsión diaria en la Pradera de Ordesa (1.300 m) o, si no hay, Torla, desde hoy hasta el 11 de enero de 2027.
-Formato: {"roads":{"a2":{"s":"ok|warn|cut|unknown","n":"frase breve en español con km","u":"https://fuente"},"a23":{},"n260":{},"broto":{},"pradera":{},"bujaruelo":{}},"av":{"l":1-5 o null,"d":"AAAA-MM-DD del boletín"},"days":{"AAAA-MM-DD":[min_C,max_C,precipitacion_mm,racha_kmh,"cielo en pocas palabras"]}}
+Formato: {"roads":{"a2":{"s":"ok|warn|cut|unknown","n":"frase breve en español con km","u":"https://fuente","t":"fecha y hora ISO 8601 del parte, o null"},"a23":{},"n260":{},"broto":{},"pradera":{},"bujaruelo":{}},"av":{"l":1-5 o null,"d":"AAAA-MM-DD del boletín","h":"fecha y hora ISO 8601 hasta la que vale, o null"},"days":{"AAAA-MM-DD":[min_C,max_C,precipitacion_mm,racha_kmh,"cielo en pocas palabras"]}}
 Reglas: no inventes ni estimes. Si no hay dato de hoy con fuente, usa "unknown" o null. Omite los días sin previsión publicada. "cut" solo si la vía está cortada; "warn" si hay obras, hielo, nieve o restricciones. Nieve en mm de agua.`;
  const n=await sample.json(q,{webSearch:true,cache:false,signal:ac.signal}),m=merge(n,now.toISOString());
- if(!m)throw{code:'vacio'};D=m;draw();const u=SEG.filter(([k])=>D.roads[k].s==='unknown').length;
+ if(!m)throw{code:'vacio'};D=m;keep();draw();const u=SEG.filter(([k])=>D.roads[k].s==='unknown').length;
  say(u||!D.av.l?'Actualizado, pero hay datos que no he podido confirmar. Aparecen como «Sin confirmar».':'Actualizado. Confirmad en la fuente oficial antes de salir.');
  if(db)try{await db.doc('state/latest').set(D)}catch(e){}
  }catch(e){say({not_granted:'Hace falta que permitáis a la app usar Claude para buscar datos nuevos.',rate_limited:'Habéis llegado al límite de consultas. Probad más tarde.',web_search_unavailable:'La búsqueda web no está disponible en esta sesión.'}[e?.code]||(ac.signal.aborted?'La búsqueda ha tardado demasiado y la he parado.':'No he podido buscar datos nuevos (motivo: '+(e?.code||e?.message||'desconocido')+').')+' Se mantienen los datos anteriores; probad de nuevo en unos minutos.')}
  clearTimeout(tm);idle()};
 const Z={timeZone:'Europe/Madrid'},clock=()=>{const n=new Date();$('hora').textContent=n.toLocaleTimeString('es-ES',{...Z,hour:'2-digit',minute:'2-digit'});$('fecha').textContent=n.toLocaleDateString('es-ES',{...Z,weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 clock();setInterval(clock,1000);
-draw();setInterval(()=>{if(!document.activeElement||document.activeElement.tagName!=='SELECT')draw()},300000);
+try{const c=JSON.parse(localStorage.getItem(DK));if(c)take(c)}catch(e){}
+draw();net();const again=()=>{if(!document.activeElement||document.activeElement.tagName!=='SELECT')draw()};setInterval(again,60000);document.addEventListener('visibilitychange',()=>document.hidden||again());
 (async()=>{const c=window.claude;if(!c?.use)return;
  getSample().catch(()=>{});
  if(!await getDb())return;
- db.doc('state/latest').onSnapshot(s=>{if(s.exists)take(s.data())},()=>{})})();
+ db.doc('state/latest').onSnapshot(s=>{fail=false;if(s.exists)take(s.data());net()},()=>{fail=true;net()})})();
 }</script>
 <script>{
 // Si hay una versión publicada más nueva, la carga al abrir la app
-const V='2026-12-29.1';
+const V='2026-12-29.2';
 const check=async()=>{try{const t=await(await fetch('./?t='+Date.now(),{cache:'no-store'})).text(),n=t.match(/const V='([\w.-]+)'/)?.[1];if(n&&n!==V&&!location.search.includes(n))location.replace('./?v='+n+location.hash)}catch(e){}};
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>document.hidden||check());
 // Mapa interactivo: se carga la primera vez que se abre la pestaña
 let map=null,busy=false;const box=document.getElementById('mapa');
@@ -222,7 +238,7 @@ const show=async()=>{if(location.hash!=='#mapas'||busy)return;if(map){map.invali
  try{const C='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
   await add('link',{rel:'stylesheet',href:C+'css'});if(!window.L)await add('script',{src:C+'js'});
   box.textContent='';map=L.map(box);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,crossOrigin:true,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   const P=[['Broto',42.604,-.123,'left'],['Torla',42.6272,-.1116,'left'],['Pradera de Ordesa',42.6493,-.0578,'top']];
   P.forEach(([n,a,b,d])=>L.circleMarker([a,b],{radius:8,color:'#fff',weight:3,fillColor:'#b9421f',fillOpacity:1}).addTo(map).bindTooltip(n,{permanent:true,direction:d}));
   map.fitBounds(P.map(p=>[p[1],p[2]]),{padding:[45,45]})
